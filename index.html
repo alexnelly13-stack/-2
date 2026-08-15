@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎨 Разноцветные кубики</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Comic Sans MS', 'Segoe UI', cursive, sans-serif;
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #a8edea 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.container {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(15px);
+  border-radius: 60px;
+  padding: 40px 45px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.15), inset 0 2px 0 rgba(255,255,255,0.8);
+  text-align: center;
+  max-width: 900px;
+  width: 100%;
+  border: 4px solid rgba(255,215,0,0.3);
+}
+h1 {
+  font-size: 2.8rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #f093fb, #f5576c, #4facfe, #43e97b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  margin-bottom: 5px;
+}
+.subtitle {
+  font-size: 1.2rem;
+  color: #6c5b7b;
+  font-weight: 600;
+  background: rgba(255,215,0,0.15);
+  padding: 6px 25px;
+  border-radius: 40px;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.dice-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  margin: 20px 0 30px;
+}
+.dice-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.dice-label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #6c5b7b;
+  background: rgba(255,255,255,0.5);
+  padding: 4px 20px;
+  border-radius: 30px;
+  backdrop-filter: blur(4px);
+}
+.dice {
+  width: 150px;
+  height: 150px;
+  border-radius: 30px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  padding: 25px;
+  transition: transform 0.15s ease;
+  position: relative;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+/* Разные цвета для кубиков */
+.dice-1 {
+  background: linear-gradient(145deg, #ff6b6b, #ee5a24);
+  box-shadow: 0 15px 40px rgba(238, 90, 36, 0.4);
+}
+.dice-2 {
+  background: linear-gradient(145deg, #4ecdc4, #0abde3);
+  box-shadow: 0 15px 40px rgba(10, 189, 227, 0.4);
+}
+.dice-3 {
+  background: linear-gradient(145deg, #feca57, #f9ca24);
+  box-shadow: 0 15px 40px rgba(249, 202, 36, 0.4);
+}
+.dice-4 {
+  background: linear-gradient(145deg, #a29bfe, #6c5ce7);
+  box-shadow: 0 15px 40px rgba(108, 92, 231, 0.4);
+}
+.dice-5 {
+  background: linear-gradient(145deg, #55efc4, #00b894);
+  box-shadow: 0 15px 40px rgba(0, 184, 148, 0.4);
+}
+.dice-6 {
+  background: linear-gradient(145deg, #fd79a8, #e17055);
+  box-shadow: 0 15px 40px rgba(225, 112, 85, 0.4);
+}
+/* Точки на кубиках — белые с блеском */
+.dice .dot {
+  background: #ffffff;
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  max-width: 32px;
+  max-height: 32px;
+  justify-self: center;
+  align-self: center;
+  box-shadow: inset 0 -3px 6px rgba(0,0,0,0.15), 0 0 15px rgba(255,255,255,0.3);
+  transition: all 0.2s;
+}
+.dice .empty { visibility: hidden; }
+
+.dice.rolling {
+  animation: diceRoll 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes diceRoll {
+  0% { transform: rotateX(0deg) rotateY(0deg) scale(1) rotate(0deg); }
+  25% { transform: rotateX(720deg) rotateY(360deg) scale(1.2) rotate(15deg); }
+  50% { transform: rotateX(-360deg) rotateY(720deg) scale(0.9) rotate(-10deg); }
+  75% { transform: rotateX(540deg) rotateY(-180deg) scale(1.1) rotate(8deg); }
+  100% { transform: rotateX(0deg) rotateY(0deg) scale(1) rotate(0deg); }
+}
+
+.dice-value {
+  font-size: 2rem;
+  font-weight: 900;
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(8px);
+  padding: 6px 25px;
+  border-radius: 40px;
+  min-width: 70px;
+  border: 2px solid rgba(255,255,255,0.5);
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 15px 0 10px;
+}
+.btn {
+  padding: 16px 38px;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-family: 'Comic Sans MS', cursive;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+.btn:hover { transform: scale(1.06) translateY(-3px); box-shadow: 0 12px 35px rgba(0,0,0,0.15); }
+.btn:active { transform: scale(0.94); }
+
+.btn-rainbow {
+  background: linear-gradient(135deg, #ff6b6b, #feca57, #55efc4, #4facfe, #a29bfe, #fd79a8);
+  color: #fff;
+  background-size: 300% 300%;
+  animation: rainbowMove 4s ease infinite;
+}
+@keyframes rainbowMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.btn-dice1 { background: linear-gradient(135deg, #ff6b6b, #ee5a24); color: #fff; }
+.btn-dice2 { background: linear-gradient(135deg, #4ecdc4, #0abde3); color: #fff; }
+.btn-reset { background: linear-gradient(135deg, #dfe6e9, #b2bec3); color: #2d3436; }
+
+.history {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 3px dashed rgba(108, 91, 123, 0.2);
+  color: #6c5b7b;
+  font-weight: 600;
+}
+.history span {
+  display: inline-block;
+  background: linear-gradient(135deg, #dfe6e9, #ffeaa7);
+  padding: 6px 18px;
+  border-radius: 30px;
+  margin: 4px 6px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+.hotkey {
+  color: #b2bec3;
+  font-size: 0.9rem;
+  margin-top: 12px;
+  font-weight: 600;
+  background: rgba(178, 190, 195, 0.15);
+  padding: 6px 25px;
+  border-radius: 30px;
+  display: inline-block;
+}
+
+@media (max-width: 600px) {
+  .container { padding: 25px 20px; }
+  .dice { width: 110px; height: 110px; padding: 18px; }
+  .dice .dot { max-width: 22px; max-height: 22px; }
+  .btn { padding: 12px 22px; font-size: 1rem; }
+  .dice-container { gap: 30px; }
+  h1 { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🌈 Разноцветные кубики</h1>
+  <div class="subtitle">🎲 Бросай — и смотри, кто победит!</div>
+
+  <div class="dice-container">
+    <!-- Кубик 1 -->
+    <div class="dice-wrapper">
+      <div class="dice-label">🔴 КУБИК 1</div>
+      <div class="dice dice-1" id="dice1">
+        <div class="empty"></div><div class="empty"></div><div class="empty"></div>
+        <div class="empty"></div><div class="dot"></div><div class="empty"></div>
+        <div class="empty"></div><div class="empty"></div><div class="empty"></div>
+      </div>
+      <div class="dice-value" id="value1" style="color:#ee5a24;">⚀</div>
+    </div>
+
+    <!-- Кубик 2 -->
+    <div class="dice-wrapper">
+      <div class="dice-label">🔵 КУБИК 2</div>
+      <div class="dice dice-2" id="dice2">
+        <div class="empty"></div><div class="empty"></div><div class="empty"></div>
+        <div class="empty"></div><div class="dot"></div><div class="empty"></div>
+        <div class="empty"></div><div class="empty"></div><div class="empty"></div>
+      </div>
+      <div class="dice-value" id="value2" style="color:#0abde3;">⚀</div>
+    </div>
+  </div>
+
+  <div class="btn-group">
+    <button class="btn btn-rainbow" id="rollBothBtn">🎲 Бросить оба!</button>
+    <button class="btn btn-dice1" id="rollDice1Btn">🔴 Кубик 1</button>
+    <button class="btn btn-dice2" id="rollDice2Btn">🔵 Кубик 2</button>
+    <button class="btn btn-reset" id="resetHistoryBtn">🔄 Очистить</button>
+  </div>
+
+  <div class="history">
+    <span style="opacity:0.6;">📋 История:</span>
+    <span id="historyList">Пока пусто</span>
+  </div>
+  <div class="hotkey">⌨️ Пробел — оба | 1 — кубик 1 | 2 — кубик 2</div>
+</div>
+
+<script>
+const DOT_PATTERNS = {
+  1: [[1,1]],
+  2: [[0,0], [2,2]],
+  3: [[0,0], [1,1], [2,2]],
+  4: [[0,0], [0,2], [2,0], [2,2]],
+  5: [[0,0], [0,2], [1,1], [2,0], [2,2]],
+  6: [[0,0], [0,2], [1,0], [1,2], [2,0], [2,2]]
+};
+const DICE_SYMBOLS = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+const DICE_COLORS = ['#ee5a24', '#0abde3', '#f9ca24', '#6c5ce7', '#00b894', '#e17055'];
+
+let currentValues = [1, 1];
+let history = [];
+let isRolling = false;
+
+const diceElements = [
+  document.getElementById('dice1'),
+  document.getElementById('dice2')
+];
+const valueElements = [
+  document.getElementById('value1'),
+  document.getElementById('value2')
+];
+const historyList = document.getElementById('historyList');
+
+function renderDice(el, val, index) {
+  el.innerHTML = '';
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      const cell = document.createElement('div');
+      const hasDot = DOT_PATTERNS[val].some(([rr, cc]) => rr === r && cc === c);
+      cell.className = hasDot ? 'dot' : 'empty';
+      el.appendChild(cell);
+    }
+  }
+  // Меняем цвет кубика в зависимости от значения
+  const colorClass = ['dice-1', 'dice-2', 'dice-3', 'dice-4', 'dice-5', 'dice-6'][val-1];
+  el.className = 'dice ' + colorClass;
+}
+
+function updateDice() {
+  currentValues.forEach((val, i) => {
+    renderDice(diceElements[i], val, i);
+    valueElements[i].textContent = DICE_SYMBOLS[val - 1];
+    valueElements[i].style.color = DICE_COLORS[val - 1];
+  });
+}
+
+function animateSingle(el) {
+  el.classList.remove('rolling');
+  void el.offsetWidth;
+  el.classList.add('rolling');
+}
+
+function animateBoth() {
+  diceElements.forEach(el => { el.classList.remove('rolling'); void el.offsetWidth; el.classList.add('rolling'); });
+}
+
+function randomDice() { return Math.floor(Math.random() * 6) + 1; }
+
+function addToHistory(values) {
+  const sum = values.reduce((a, b) => a + b, 0);
+  const emoji = sum >= 10 ? '🌟' : sum >= 8 ? '⭐' : '🎯';
+  const entry = `${values.join(' + ')} = ${sum} ${emoji}`;
+  history.push(entry);
+  if (history.length > 20) history.shift();
+  renderHistory();
+}
+
+function renderHistory() {
+  if (history.length === 0) { historyList.textContent = 'Пока пусто'; return; }
+  historyList.innerHTML = history.map(item => `<span>${item}</span>`).join('');
+}
+
+function resetHistory() { history = []; renderHistory(); }
+
+function rollBoth() {
+  if (isRolling) return;
+  isRolling = true;
+  animateBoth();
+  const newVals = [randomDice(), randomDice()];
+  currentValues = newVals;
+  setTimeout(() => { updateDice(); addToHistory(newVals); isRolling = false; }, 400);
+}
+
+function rollDice1() {
+  if (isRolling) return;
+  isRolling = true;
+  animateSingle(diceElements[0]);
+  const newVal = randomDice();
+  currentValues[0] = newVal;
+  setTimeout(() => {
+    renderDice(diceElements[0], newVal, 0);
+    valueElements[0].textContent = DICE_SYMBOLS[newVal - 1];
+    valueElements[0].style.color = DICE_COLORS[newVal - 1];
+    renderDice(diceElements[1], currentValues[1], 1);
+    valueElements[1].textContent = DICE_SYMBOLS[currentValues[1] - 1];
+    valueElements[1].style.color = DICE_COLORS[currentValues[1] - 1];
+    addToHistory([newVal, currentValues[1]]);
+    isRolling = false;
+  }, 400);
+}
+
+function rollDice2() {
+  if (isRolling) return;
+  isRolling = true;
+  animateSingle(diceElements[1]);
+  const newVal = randomDice();
+  currentValues[1] = newVal;
+  setTimeout(() => {
+    renderDice(diceElements[1], newVal, 1);
+    valueElements[1].textContent = DICE_SYMBOLS[newVal - 1];
+    valueElements[1].style.color = DICE_COLORS[newVal - 1];
+    renderDice(diceElements[0], currentValues[0], 0);
+    valueElements[0].textContent = DICE_SYMBOLS[currentValues[0] - 1];
+    valueElements[0].style.color = DICE_COLORS[currentValues[0] - 1];
+    addToHistory([currentValues[0], newVal]);
+    isRolling = false;
+  }, 400);
+}
+
+updateDice();
+
+document.getElementById('rollBothBtn').addEventListener('click', rollBoth);
+document.getElementById('rollDice1Btn').addEventListener('click', rollDice1);
+document.getElementById('rollDice2Btn').addEventListener('click', rollDice2);
+document.getElementById('resetHistoryBtn').addEventListener('click', resetHistory);
+
+document.addEventListener('keydown', (e) => {
+  if (e.repeat) return;
+  if (e.code === 'Space') { e.preventDefault(); rollBoth(); }
+  if (e.code === 'Digit1') rollDice1();
+  if (e.code === 'Digit2') rollDice2();
+});
+</script>
+</body>
+</html>
